@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="cart css.css">
+</head>
+<body>
+    <header>
+        <h1>Shopping Cart</h1>
+    </header>
+    <section class="section1">
+        <section class="container">
+            <div class="card6 product img">
+                <img src="JORDAN 1 whiteblack.png" alt="Product 1">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Retro High OG "Black & White"</div>
+                    <div class="product-price">₱10,088</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">10</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+
+            <div class="card1 product img">
+                <img src="JORDAN WHITE.png" alt="Product 2">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Retro High OG "White and Gold"</div>
+                    <div class="product-price">₱10,088</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">8</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+
+            <div class="card2 product img">
+                <img src="JORDAN GRAY.png" alt="Product 3">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Gray</div>
+                    <div class="product-price">₱7,006</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">12</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+        </section>
+        <section class="section2">
+            <div class="card3 product img">
+                <img src="varsity blue.jpeg" alt="Product 4">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Varsity Blue</div>
+                    <div class="product-price">₱7,006</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">7</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+
+            <div class="card4 product img">
+                <img src="JORDAN LOW.png" alt="Product 5">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Low Womens</div>
+                    <div class="product-price">₱7,006</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">10</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+
+            <div class="card5 product img">
+                <img src="triple white.png" alt="Product 6">
+                <div class="product-details">
+                    <div class="product-name">Air Jordan 1 Low Triple White</div>
+                    <div class="product-price">₱5,495</div>
+                    <div class="product-stock">Stock: <span class="stock-quantity">5</span></div>
+                    <input type="number" min="1" value="0" class="product-quantity">
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <footer>
+        <p id="orderSummary">Total: ₱0</p>
+        <button id="checkoutBtn">Checkout</button>
+        <a href="product.html"><button>Continue Shopping</button> </a>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    // product data
+    const products = [
+        { name: "Air Jordan 1 Retro High OG Black & White", stock: 10 },
+        { name: "Air Jordan 1 Retro High OG White and Gold", stock: 8 },
+        { name: "Air Jordan 1 Gray", stock: 12 },
+        { name: "Air Jordan 1 Varsity Blue", stock: 7 },
+        { name: "Air Jordan 1 Low Womens", stock: 10 },
+        { name: "Air Jordan 1 Low Triple White", stock: 5 },
+    ];
+
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const orderSummary = document.getElementById("orderSummary");
+    const quantities = document.querySelectorAll(".product-quantity");
+    const stockDisplays = document.querySelectorAll(".stock-quantity");
+
+    //show available stock
+    products.forEach((product, index) => {
+        stockDisplays[index].textContent = product.stock;
+    });
+
+    function updateTotal() {
+        let total = 0;
+
+        quantities.forEach((quantityInput, index) => {
+            const quantity = parseInt(quantityInput.value);
+            const priceText = quantityInput.closest(".product-details").querySelector(".product-price").textContent;
+            const price = parseInt(priceText.replace("₱", "").replace(",", ""));
+
+            total += price * quantity;
+        });
+
+        orderSummary.textContent = `Total: ₱${total.toLocaleString()}`;
+    }
+
+    quantities.forEach(quantityInput => {
+        quantityInput.addEventListener("input", updateTotal);
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+        let isAvailable = true;
+
+        // stock check
+        quantities.forEach((quantityInput, index) => {
+            const selectedQuantity = parseInt(quantityInput.value);
+            const productStock = products[index].stock;
+
+            if (selectedQuantity > productStock) {
+                alert(`Not enough stock for ${products[index].name}. Available stock: ${productStock}`);
+                isAvailable = false;
+                return;
+            }
+        });
+
+        if (isAvailable) {
+            // Deduction of stock
+            quantities.forEach((quantityInput, index) => {
+                const selectedQuantity = parseInt(quantityInput.value);
+                products[index].stock -= selectedQuantity;
+                stockDisplays[index].textContent = products[index].stock; 
+                quantityInput.value = 0; 
+            });
+
+            updateTotal();
+            alert("Checkout successful!");
+        }
+    });
+
+    updateTotal();
+});
+
+    </script>
+</body>
+</html>

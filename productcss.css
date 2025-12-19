@@ -1,0 +1,206 @@
+body{
+    background-color: #333;
+    padding: 0;
+    margin: 0;
+}
+
+.logo {
+    display: flex;
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: #333;
+    position: sticky;
+    top: 0;
+}
+
+.snip1143 {
+    font-family: 'Raleway', Arial, sans-serif;
+    text-transform: uppercase;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+  .link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .link::before,
+  .link::after {
+    content: '';
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #f61010;
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .link::before {
+    top: -3px;
+    transform-origin: left;
+  }
+
+  .link::after {
+    bottom: -3px;
+    transform-origin: right;
+  }
+
+  .link:hover::before,
+  .link:hover::after,
+  .active::before,
+  .active::after {
+    transform: scaleX(1);
+  }
+
+.section2 {
+    background-image: url(white-abstract-background-design_23-2148825582.avif);
+    background-size: cover;
+    color: antiquewhite;
+    text-align: center;
+    display: flex;
+    gap: 150px;
+    padding: 50px;
+    
+}
+
+.card {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card h1 {
+font-size: 15px;
+}
+
+.card1 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card1 h1 {
+    font-size: 15px;
+}
+
+.card2 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 350px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card2 h1 {
+font-size: 13px;
+}
+
+.card3 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card3 h1 {
+font-size: 18px;
+}
+
+.card4 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card4 h1 {
+font-size: 17px;
+}
+
+.card5 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card5 h1 {
+font-size: 15px;
+}
+
+.card5 {
+    background-color: #c1cece;
+    box-shadow: 0 4px 8px 0 rgb(0, 0, 0, 0.2);
+    max-width: 300px;
+    text-align: center;
+    font-family: arial;
+    padding: 15px;
+    height: max-content;
+}
+  
+.card5 h1 {
+font-size: 18px;
+padding-left: 15%;
+}
+
+.text {
+    color: rgb(133, 125, 125);
+}
+
+.price {
+    color: rgb(5, 4, 4);
+    font-size: 18px;
+}
+ 
+.addtocart{
+    font-family: monospace;
+    border: none;
+    outline: 0;
+    padding: 12px;
+    color: rgb(0, 0, 0);
+    background-color: #ffffff;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;     
+    text-decoration: none;
+
+}
+.addtocart:hover{   
+    font-size: 16px;
+    transition: ease 0.5s;
+    background-color: rgb(76, 78, 67);
+    color: rgb(204, 190, 190);
+}
